@@ -1,7 +1,13 @@
 import Card from './Card'
 import PlayerControls from './PlayerControls'
+import usePlayerStore from '../playerStore'
 
 const PlayerCards = () => {
+
+  const cards = usePlayerStore(state => state.cards)
+  console.log(cards)
+  // const renderCards = cards.map((n, i) => <Card key={i} />)
+
   const styleOptions = {
     display: 'flex',
     flexDirection: 'column',
@@ -20,8 +26,7 @@ const PlayerCards = () => {
     <div style={styleOptions}>
       <div>Your cards</div>
       <div style={cardsStyle}>
-        <Card />
-        <Card />
+        {cards.map((n, i) => <Card key={i} />)}
       </div>
       <PlayerControls />
     </div>
