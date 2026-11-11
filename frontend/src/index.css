@@ -1,13 +1,13 @@
-.styleOptions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    height: 35vh;
-  }
+.table {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 35vh;
+}
 
 .cardsStyle {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-  }
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}

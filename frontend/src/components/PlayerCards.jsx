@@ -5,26 +5,12 @@ import usePlayerStore from '../playerStore'
 const PlayerCards = () => {
 
   const cards = usePlayerStore(state => state.cards)
-  console.log(cards)
-
-  const styleOptions = {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    height: '35vh'
-  }
-
-  const cardsStyle = {
-    display: 'flex',
-    justifyContent: 'center',
-    gap: '30px'
-  }
+  // console.log(cards)
 
   return (
-    <div style={styleOptions}>
+    <div className='table'>
       <div>Your cards</div>
-      <div style={cardsStyle}>
+      <div className='cardsStyle'>
         {cards.map((n, i) => <Card key={i} />)}
       </div>
       <PlayerControls />

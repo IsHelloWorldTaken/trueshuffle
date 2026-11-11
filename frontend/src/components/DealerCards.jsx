@@ -2,23 +2,9 @@ import Card from './Card'
 
 const DealerCards = () => {
 
-  const styleOptions = {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    height: '35vh'
-  }
-
-  const cardsStyle = {
-    display: 'flex',
-    justifyContent: 'center',
-    gap: '30px'
-  }
-
   return (
-    <div style={styleOptions}>
-      <div style={cardsStyle}>
+    <div className='table'>
+      <div className='cardsStyle'>
         <Card />
         <Card />
       </div>
