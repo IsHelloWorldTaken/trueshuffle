@@ -1,9 +1,9 @@
 import ascii_deck from '../utils/ascii_deck'
 
-const Card = () => {
-  const { clubs, diamonds, hearts, spades, back } = ascii_deck
+const Card = ({ cardObj }) => {
+  const { value, suit } = cardObj
 
-  const { card } = spades.find(card => card.id === 'Q')
+  const { card } = ascii_deck[suit].find(card => card.id === value)
 
   return (
     <div>

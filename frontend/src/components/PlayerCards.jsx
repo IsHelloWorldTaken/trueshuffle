@@ -1,17 +1,16 @@
 import Card from './Card'
 import PlayerControls from './PlayerControls'
-import usePlayerStore from '../playerStore'
+import useCardStore from '../store'
 
 const PlayerCards = () => {
 
-  const cards = usePlayerStore(state => state.cards)
-  // console.log(cards)
+  const cards = useCardStore(state => state.playerCards)
 
   return (
     <div className='table'>
       <div>Your cards</div>
       <div className='cardsStyle'>
-        {cards.map((n, i) => <Card key={i} />)}
+        {cards.map((card, index) => <Card key={index} cardObj={card} />)}
       </div>
       <PlayerControls />
     </div>
