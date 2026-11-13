@@ -1,17 +1,14 @@
 import Card from './Card'
+import useCardStore from '../store'
 
 const DealerCards = () => {
 
-  const cards = [
-    { value: '5', suit: 'spades' },
-    { value: '0', suit: 'back' }
-  ]
+  const cards = useCardStore(state => state.dealerCards)
 
   return (
     <div className='table'>
       <div className='cardsStyle'>
-        <Card cardObj={cards[0]} />
-        <Card cardObj={cards[1]} />
+        {cards.map((card, index) => <Card key={index} cardObj={ card } />)}
       </div>
       <p>Dealer has: 228</p>
     </div>

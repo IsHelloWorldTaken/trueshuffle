@@ -1,21 +1,33 @@
-import usePlayerStore from '../playerStore'
+import useCardStore from '../store'
 
 const PlayerControls = () => {
 
-  const hit = usePlayerStore(state => state.actions.hit)
+  const gameIsOn = useCardStore(state => state.gameIsOn)
+  const startGame = useCardStore(state => state.actions.startGame)
 
-  const handleHit = event => {
+  const handleStart = event => {
     event.preventDefault()
-    hit()
+    startGame()
   }
 
-  const margin = { marginLeft: 5 }
+  const startButton = (
+    <div>
+      <button onClick={handleStart} >START</button>
+    </div>
+  )
+
+  const gameControls = (
+    <div>
+      <button className='playButton' >HIT</button>
+      <button className='playButton'>STAY</button>
+      <button className='playButton'>DOUBLE DOWN</button>
+    </div>
+  )
 
   return (
     <div>
-      <button onClick={handleHit} style={margin}>HIT</button>
-      <button style={margin}>STAY</button>
-      <button style={margin}>DOUBLE DOWN</button>
+      { !gameIsOn && startButton }
+      { gameIsOn && gameControls }
     </div>
   )
 }

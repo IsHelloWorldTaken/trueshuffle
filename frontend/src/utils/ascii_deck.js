@@ -768,4 +768,21 @@ const back = [
   }
 ]
 
-export default { clubs, diamonds, hearts, spades, back }
+const blank = [
+  {
+    id: '0',
+    card: [
+      ' _________ ',
+      '|         |',
+      '|         |',
+      '|         |',
+      '|         |',
+      '|         |',
+      '|         |',
+      '|         |',
+      ' ~~~~~~~~~ '
+    ]
+  }
+]
+
+export default { clubs, diamonds, hearts, spades, back, blank }

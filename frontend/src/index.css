@@ -11,3 +11,7 @@
   justify-content: center;
   gap: 30px;
 }
+
+.playButton {
+  margin-left: 5px;
+}
