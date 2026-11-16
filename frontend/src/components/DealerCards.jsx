@@ -8,7 +8,7 @@ const DealerCards = () => {
   return (
     <div className='table'>
       <div className='cardsStyle'>
-        {cards.map((card, index) => <Card key={index} cardObj={ card } />)}
+        {cards.map((card, index) => <Card key={ index } cardObj={ card } />)}
       </div>
       <p>Dealer has: 228</p>
     </div>

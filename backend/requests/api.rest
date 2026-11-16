@@ -1,8 +1,28 @@
 ### create a new deck
-GET http://localhost:3001/api/start
+POST http://localhost:3001/api/start
 
 ### get current deck
 GET http://localhost:3001/api/deck
 
 ### get a next card
 GET http://localhost:3001/api/next
+
+### test app.post /next
+POST http://localhost:3001/api/next
+Content-Type: application/json
+
+{
+  "amount": "2"
+}
+
+### dealer: true
+POST http://localhost:3001/api/next
+Content-Type: application/json
+
+{
+  "amount": "2",
+  "dealer": "true"
+}
+
+###
+GET http://localhost:3001/api/reveal
