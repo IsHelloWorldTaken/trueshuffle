@@ -3,30 +3,57 @@ import useCardStore from '../store'
 const PlayerControls = () => {
 
   const gameIsOn = useCardStore(state => state.gameIsOn)
+  const doubleDownAllowed = useCardStore(state => state.doubleDownAllowed)
   const startGame = useCardStore(state => state.actions.startGame)
+  const stay = useCardStore(state => state.actions.stay)
+  const hit = useCardStore(state => state.actions.hit)
 
   const handleStart = event => {
     event.preventDefault()
     startGame()
   }
 
-  const startButton = (
+  const handleStay = event => {
+    event.preventDefault()
+    stay()
+  }
+
+  const handleHit = event => {
+    event.preventDefault()
+    hit()
+  }
+
+  const handleBet = event => {
+    event.preventDefault()
+
+    const bet = event.target.bet.value
+
+    startGame(bet)
+
+    event.target.reset()
+  }
+
+  const betButton = (
     <div>
-      <button onClick={handleStart} >START</button>
+      <p>Place your bet</p>
+      <form onSubmit={handleBet}>
+        <input name='bet' type='number'/>
+        <button className='playButton' >BET</button>
+      </form>
     </div>
   )
 
   const gameControls = (
     <div>
-      <button className='playButton' >HIT</button>
-      <button className='playButton'>STAY</button>
-      <button className='playButton'>DOUBLE DOWN</button>
+      <button onClick={handleHit} className='playButton' >HIT</button>
+      <button onClick={handleStay} className='playButton' >STAY</button>
+      {doubleDownAllowed && <button className='playButton' >DOUBLE DOWN</button>}
     </div>
   )
 
   return (
     <div>
-      { !gameIsOn && startButton }
+      { !gameIsOn && betButton }
       { gameIsOn && gameControls }
     </div>
   )

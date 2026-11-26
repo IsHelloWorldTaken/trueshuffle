@@ -4,11 +4,12 @@ import useCardStore from '../store'
 
 const PlayerCards = () => {
 
-  const cards = useCardStore(state => state.playerCards)
+  const cards = useCardStore(state => state.player.cards)
+  const points = useCardStore(state => state.player.points)
 
   return (
     <div className='table'>
-      <div>Your cards</div>
+      <div>You have: {points}</div>
       <div className='cardsStyle'>
         {cards.map((card, index) => <Card key={index} cardObj={card} />)}
       </div>

@@ -1,0 +1,15 @@
+POST http://localhost:3001/api/initialize
+
+###
+POST http://localhost:3001/api/start
+Content-Type: application/json
+
+{
+  "bet": "228"
+}
+
+###
+POST http://localhost:3001/api/stay
+
+###
+POST http://localhost:3001/api/hit

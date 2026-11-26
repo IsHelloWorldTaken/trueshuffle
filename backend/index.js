@@ -1,48 +1,90 @@
 const express = require('express')
 const createDeck = require('./utils/shuffle')
+const helper = require('./utils/helper')
 
 const app = express()
 app.use(express.json())
-let deck = []
-let currentCard = 0
-let hiddenCard = {}
 
-app.get('/', (request, response) => {
-  response.send('<p>hello world</p>')
-})
+let game = null
+let player = null
+let dealer = null
 
-app.get('/api/deck', (request, response) => {
-  response.json(deck)
+app.post('/api/initialize', (request, response) => {
+  game = {
+    deck: null,
+    currentCardIndex: 0,
+    holeCard: null,
+    winner: null,
+    drawCard() {
+      const card = this.deck[this.currentCardIndex]
+      this.currentCardIndex++
+      return card
+    },
+  }
+
+  player = {
+    cards: [],
+    points: 0,
+    credits: 1000,
+    bet: 0
+  }
+
+  dealer = {
+    cards: [],
+    points: 0,
+  }
+
+  response.json({ player })
 })
 
 app.post('/api/start', (request, response) => {
-  deck = createDeck()
-  currentCard = 0
-  hiddenCard = {}
-  response.status(204).end()
+  player.bet = Number(request.body.bet)
+  
+  helper.setNewGame(game, player, dealer)
+  helper.dealInitialCards(game, player, dealer)
+
+  response.json({ player, dealer })
 })
 
-app.post('/api/next', (request, response) => {
-  const amount = request.body.amount || 1
-  const cards = []
+app.post('/api/stay', (request, response) => {
+  helper.revealHoleCard(game, dealer)
+  helper.dealerHits(game, dealer)
+  helper.getWinner(game, player, dealer)
 
-  for (let i = 0; i < amount; i++) {
-    cards.push(deck[currentCard])
-    currentCard++
+  response.json({ 
+    player,
+    dealer,
+    winner: game.winner,
+  })
+})
+
+app.post('/api/hit', (request, response) => {
+  player.cards.push(game.drawCard())
+  player.points = helper.countPoints(player.cards)
+
+  if (player.points > 21) {
+    helper.getWinner(game, player, dealer)
   }
 
-  if (request.body.dealer) {
-    hiddenCard = cards[1]
-    cards[1] = { value: '0', suit: 'back' }
+  response.json({
+    player, 
+    winner: game.winner,
+  })
+})
+
+app.post('/api/doubledown', (request, response) => {
+  player.cards.push(game.drawCard())
+  player.points = helper.countPoints(player.cards)
+
+  if (player.points > 21) {
+    helper.getWinner(game, player, dealer)
   }
 
-  response.json(cards)
+  response.json({
+    player,
+    winner: game.winner,
+  })
 })
-
-app.get('/api/reveal', (request, response) => {
-  response.json(hiddenCard)
-})
-
 
 const PORT = 3001
 app.listen(PORT, () => {
