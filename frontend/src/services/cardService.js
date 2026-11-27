@@ -28,4 +28,10 @@ const hit = async () => {
   return response.json()
 }
 
-export default { initialize, startGame, stay, hit }
+const doubleDown = async () => {
+  const response = await fetch(`${baseUrl}/doubledown`, { method: 'POST' })
+
+  return response.json()
+}
+
+export default { initialize, startGame, stay, hit, doubleDown }

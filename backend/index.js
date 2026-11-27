@@ -73,15 +73,16 @@ app.post('/api/hit', (request, response) => {
 })
 
 app.post('/api/doubledown', (request, response) => {
+  player.bet *= 2
   player.cards.push(game.drawCard())
   player.points = helper.countPoints(player.cards)
-
-  if (player.points > 21) {
-    helper.getWinner(game, player, dealer)
-  }
+  helper.revealHoleCard(game, dealer)
+  helper.dealerHits(game, dealer)
+  helper.getWinner(game, player, dealer)
 
   response.json({
     player,
+    dealer,
     winner: game.winner,
   })
 })

@@ -7,11 +7,7 @@ const PlayerControls = () => {
   const startGame = useCardStore(state => state.actions.startGame)
   const stay = useCardStore(state => state.actions.stay)
   const hit = useCardStore(state => state.actions.hit)
-
-  const handleStart = event => {
-    event.preventDefault()
-    startGame()
-  }
+  const doubleDown = useCardStore(state => state.actions.doubleDown)
 
   const handleStay = event => {
     event.preventDefault()
@@ -23,11 +19,15 @@ const PlayerControls = () => {
     hit()
   }
 
+  const handleDoubleDown = event => {
+    event.preventDefault()
+    doubleDown()
+  }
+
   const handleBet = event => {
     event.preventDefault()
 
     const bet = event.target.bet.value
-
     startGame(bet)
 
     event.target.reset()
@@ -47,7 +47,7 @@ const PlayerControls = () => {
     <div>
       <button onClick={handleHit} className='playButton' >HIT</button>
       <button onClick={handleStay} className='playButton' >STAY</button>
-      {doubleDownAllowed && <button className='playButton' >DOUBLE DOWN</button>}
+      {doubleDownAllowed && <button onClick={handleDoubleDown} className='playButton' >DOUBLE DOWN</button>}
     </div>
   )
 

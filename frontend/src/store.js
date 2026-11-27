@@ -19,6 +19,7 @@ const useCardStore = create((set, get) => ({
   },
   gameIsOn: false,
   doubleDownAllowed: true,
+  hitAllowed: true,
   winner: null,
   actions: {
     initialize: async () => {
@@ -69,6 +70,31 @@ const useCardStore = create((set, get) => ({
         set(() => ({ player, doubleDownAllowed: false }))
       }
     },
+    doubleDown: async () => {
+      const { player, dealer, winner } = await cardService.doubleDown()
+
+      set(() => ({
+        player,
+        dealer,
+        winner,
+        gameIsOn: false
+      }))
+
+      setTimeout(() => {
+        set(() => ({
+          player: {
+            ...get().player,
+            cards: blankCards,
+            points: 0,
+            bet: 0
+          },
+          dealer: {
+            cards: blankCards,
+            points: 0
+          }
+        }))
+      }, 5000)
+    }
   }
 }))
 

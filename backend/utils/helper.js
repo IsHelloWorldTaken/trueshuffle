@@ -44,6 +44,7 @@ const revealHoleCard = (game, dealer) => {
   dealer.points = countPoints(dealer.cards)
 }
 
+// make blackjack payout
 const getWinner = (game, player, dealer) => {
   
   const setWinner = (result) => {
