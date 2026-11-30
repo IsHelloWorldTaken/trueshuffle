@@ -1,10 +1,13 @@
 import useCardStore from '../store'
+import PlaceBet from './PlaceBet'
 
 const PlayerControls = () => {
-
+  // game state
   const gameIsOn = useCardStore(state => state.gameIsOn)
   const doubleDownAllowed = useCardStore(state => state.doubleDownAllowed)
-  const startGame = useCardStore(state => state.actions.startGame)
+  const winner = useCardStore(state => state.winner)
+
+  // game controls
   const stay = useCardStore(state => state.actions.stay)
   const hit = useCardStore(state => state.actions.hit)
   const doubleDown = useCardStore(state => state.actions.doubleDown)
@@ -24,25 +27,6 @@ const PlayerControls = () => {
     doubleDown()
   }
 
-  const handleBet = event => {
-    event.preventDefault()
-
-    const bet = event.target.bet.value
-    startGame(bet)
-
-    event.target.reset()
-  }
-
-  const betButton = (
-    <div>
-      <p>Place your bet</p>
-      <form onSubmit={handleBet}>
-        <input name='bet' type='number'/>
-        <button className='playButton' >BET</button>
-      </form>
-    </div>
-  )
-
   const gameControls = (
     <div>
       <button onClick={handleHit} className='playButton' >HIT</button>
@@ -53,7 +37,7 @@ const PlayerControls = () => {
 
   return (
     <div>
-      { !gameIsOn && betButton }
+      { !gameIsOn && !winner && <PlaceBet /> }
       { gameIsOn && gameControls }
     </div>
   )

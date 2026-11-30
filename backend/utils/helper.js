@@ -44,24 +44,24 @@ const revealHoleCard = (game, dealer) => {
   dealer.points = countPoints(dealer.cards)
 }
 
-// make blackjack payout
 const getWinner = (game, player, dealer) => {
   
   const setWinner = (result) => {
     game.winner = result
+
     switch (result) {
       case 'dealer':
         player.credits -= player.bet
-        player.bet = 0
+        player.bet = null
         break
         
       case 'player':
         player.credits += player.bet
-        player.bet = 0
+        player.bet = null
         break
         
       case 'push':
-        player.bet = 0
+        player.bet = null
     }
   }
 
@@ -96,10 +96,32 @@ const setNewGame = (game, player, dealer) => {
   game.winner = null
 
   player.cards = []
-  player.points = 0
+  player.points = null
 
   dealer.cards = []
-  dealer.points = 0
+  dealer.points = null
+}
+
+const checkBlackJack = (cards) => {
+  const points = countPoints(cards)
+
+  const enoughPoints = points === 21 ? true : false
+  let ace = false
+  let face = false
+
+  for (let i = 0; i < cards.length; i++) {
+    if (cards[i].value === 'A') {
+      ace = true
+    } else if (!isNumber(cards[i].value)) {
+      face = true
+    }
+  }
+
+  if (ace && face && enoughPoints) {
+    return true
+  } else {
+    return false
+  }
 }
 
 module.exports = {
@@ -108,5 +130,6 @@ module.exports = {
   revealHoleCard,
   getWinner,
   dealerHits,
-  setNewGame
+  setNewGame,
+  checkBlackJack
 }

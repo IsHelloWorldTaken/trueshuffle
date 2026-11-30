@@ -1,6 +1,5 @@
 const cards = [
-  { value: '2', suit: 'diamonds' },
-  { value: 'A', suit: 'spades' },
+  { value: 'Q', suit: 'spades' },
   { value: 'A', suit: 'hearts' },
 ]
 
@@ -50,4 +49,28 @@ const trySwitch = foo => {
   }
 }
 
-console.log(trySwitch('qwe'))
+const checkBlackJack = (cards) => {
+  const points = countPoints(cards)
+
+  const enoughPoints = points === 21 ? true : false
+  let ace = false
+  let face = false
+
+  for (let i = 0; i < cards.length; i++) {
+    if (cards[i].value === 'A') {
+      ace = true
+    } else if (!isNumber(cards[i].value)) {
+      face = true
+    }
+  }
+
+  if (ace && face && enoughPoints) {
+    return true
+  } else {
+    return false
+  }
+}
+
+const bet = 100
+const payout = Math.floor(bet * 3 / 2)
+console.log(payout)

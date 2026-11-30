@@ -11,7 +11,7 @@ const DealerCards = () => {
       <div className='cardsStyle'>
         {cards.map((card, index) => <Card key={ index } cardObj={ card } />)}
       </div>
-      <p>Dealer has: { points }</p>
+      {points && <p>Dealer has: { points }</p>}
     </div>
   )
 }

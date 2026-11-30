@@ -24,17 +24,17 @@ app.post('/api/initialize', (request, response) => {
 
   player = {
     cards: [],
-    points: 0,
+    points: null,
     credits: 1000,
-    bet: 0
+    bet: null
   }
 
   dealer = {
     cards: [],
-    points: 0,
+    points: null,
   }
 
-  response.json({ player })
+  response.json({ credits: player.credits })
 })
 
 app.post('/api/start', (request, response) => {
@@ -42,6 +42,13 @@ app.post('/api/start', (request, response) => {
   
   helper.setNewGame(game, player, dealer)
   helper.dealInitialCards(game, player, dealer)
+
+  if (helper.checkBlackJack(player.cards)) {
+    game.winner = 'player'
+    player.credits += Math.floor(player.bet * 3 / 2)
+
+    return response.json({ player, dealer, winner: game.winner })
+  }
 
   response.json({ player, dealer })
 })

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import cardService from './services/cardService'
+import helper from './utils/helper'
 
 const blankCards = [
   { value: '0', suit: 'blank' },
@@ -9,33 +10,43 @@ const blankCards = [
 const useCardStore = create((set, get) => ({
   player: {
     cards: blankCards,
-    points: 0,
+    points: null,
     credits: 0,
-    bet: 0
+    bet: null
   },
   dealer: {
     cards: blankCards,
-    points: 0,
+    points: null,
   },
   gameIsOn: false,
   doubleDownAllowed: true,
-  hitAllowed: true,
   winner: null,
   actions: {
     initialize: async () => {
-      const { player } = await cardService.initialize()
+      const { credits } = await cardService.initialize()
 
-      set(() => ({ player: { ...get().player, credits: player.credits } }))
+      set(() => ({ player: { ...get().player, credits } }))
     },
     startGame: async (bet) => {
-      const { player, dealer } = await cardService.startGame(bet)
+      const { player, dealer, winner } = await cardService.startGame(bet)
 
-      set(() => ({
-        gameIsOn: true,
-        doubleDownAllowed: true,
-        player,
-        dealer,
-      }))
+      // if player gets blackjack
+      if (winner) {
+        set(() => ({
+          player,
+          dealer,
+          winner,
+        }))
+
+        setTimeout(() => helper.storeReset(set, get), 5000)
+
+      } else {
+        set(() => ({
+          gameIsOn: true,
+          player,
+          dealer,
+        }))
+      }
     },
     stay: async () => {
       const { player, dealer, winner } = await cardService.stay()
@@ -50,21 +61,15 @@ const useCardStore = create((set, get) => ({
         gameIsOn: false
       }))
 
-      setTimeout(() => set(() => ({
-        player: { ...get().player, cards: blankCards, points: 0 },
-        dealer: { ...get().dealer, cards: blankCards, points: 0 }
-      })), 5000)
+      setTimeout(() => helper.storeReset(set, get), 5000)
     },
     hit: async () => {
       const { player, winner } = await cardService.hit()
 
+      // if player busts, the dealer wins
       if (winner) {
         set(() => ({ player, winner, gameIsOn: false }))
-
-        setTimeout(() => set(() => ({
-          player: { ...get().player, cards: blankCards, points: 0 },
-          dealer: { ...get().dealer, cards: blankCards, points: 0 }
-        })), 5000)
+        setTimeout(() => helper.storeReset(set, get), 5000)
 
       } else {
         set(() => ({ player, doubleDownAllowed: false }))
@@ -80,20 +85,7 @@ const useCardStore = create((set, get) => ({
         gameIsOn: false
       }))
 
-      setTimeout(() => {
-        set(() => ({
-          player: {
-            ...get().player,
-            cards: blankCards,
-            points: 0,
-            bet: 0
-          },
-          dealer: {
-            cards: blankCards,
-            points: 0
-          }
-        }))
-      }, 5000)
+      setTimeout(() => helper.storeReset(set, get), 5000)
     }
   }
 }))

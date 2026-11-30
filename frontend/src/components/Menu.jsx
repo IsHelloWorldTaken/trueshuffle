@@ -6,12 +6,8 @@ const Menu = () => {
 
   return (
     <div>
-      <div>
-        Credits: {credits}
-      </div>
-      <div>
-        Current bet: {currentBet}
-      </div>
+      <div>Credits: {credits}</div>
+      {currentBet && <div>Current bet: {currentBet}</div>}
     </div>
   )
 }
