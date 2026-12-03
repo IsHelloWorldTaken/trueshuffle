@@ -21,12 +21,14 @@ const useCardStore = create((set, get) => ({
   gameIsOn: false,
   doubleDownAllowed: true,
   winner: null,
+  notification: null,
   actions: {
     initialize: async () => {
       const { credits } = await cardService.initialize()
 
       set(() => ({ player: { ...get().player, credits } }))
     },
+
     startGame: async (bet) => {
       const { player, dealer, winner } = await cardService.startGame(bet)
 
@@ -36,8 +38,9 @@ const useCardStore = create((set, get) => ({
           player,
           dealer,
           winner,
+          gameIsOn: false,
+          notification: helper.winnerNotification(winner)
         }))
-
         setTimeout(() => helper.storeReset(set, get), 5000)
 
       } else {
@@ -45,36 +48,43 @@ const useCardStore = create((set, get) => ({
           gameIsOn: true,
           player,
           dealer,
+          doubleDownAllowed: bet * 2 > player.credits ? false : true
         }))
       }
     },
+
     stay: async () => {
       const { player, dealer, winner } = await cardService.stay()
-
-      console.log('winner: ', winner)
-      console.log('credits: ', player.credits)
 
       set(() => ({
         player,
         dealer,
         winner,
-        gameIsOn: false
+        gameIsOn: false,
+        notification: helper.winnerNotification(winner)
       }))
 
       setTimeout(() => helper.storeReset(set, get), 5000)
     },
+
     hit: async () => {
       const { player, winner } = await cardService.hit()
 
       // if player busts, the dealer wins
       if (winner) {
-        set(() => ({ player, winner, gameIsOn: false }))
+        set(() => ({
+          player,
+          winner,
+          gameIsOn: false,
+          notification: helper.winnerNotification(winner)
+        }))
         setTimeout(() => helper.storeReset(set, get), 5000)
 
       } else {
         set(() => ({ player, doubleDownAllowed: false }))
       }
     },
+
     doubleDown: async () => {
       const { player, dealer, winner } = await cardService.doubleDown()
 
@@ -82,10 +92,17 @@ const useCardStore = create((set, get) => ({
         player,
         dealer,
         winner,
-        gameIsOn: false
+        gameIsOn: false,
+        notification: helper.winnerNotification(winner)
       }))
 
       setTimeout(() => helper.storeReset(set, get), 5000)
+    },
+
+    // (notificaiton) must be { message, color }
+    setNotification: (notification) => {
+      set(() => ({ notification }))
+      setTimeout(() => { set(() => ({ notification: null })) }, 3000)
     }
   }
 }))

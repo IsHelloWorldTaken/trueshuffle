@@ -2,7 +2,7 @@ import DealerCards from './components/DealerCards'
 import PlayerCards from './components/PlayerCards'
 import Menu from './components/Menu'
 import { useEffect } from 'react'
-import useCardStore from './store'
+import useCardStore from './cardStore'
 
 const App = () => {
 

@@ -1,28 +1,35 @@
 import { useState } from 'react'
 import BetButton from './BetButton'
-import useCardStore from '../store'
+import useCardStore from '../cardStore'
 
 const PlaceBet = () => {
   const [ bet, setBet ] = useState(0)
-  const startGame = useCardStore(state => state.actions.startGame)
 
-  const confirmBet = event => {
+  const startGame = useCardStore(state => state.actions.startGame)
+  const credits = useCardStore(state => state.player.credits)
+  const setNotification = useCardStore(state => state.actions.setNotification)
+
+  const validateBet = event => {
     event.preventDefault()
 
-    console.log('Betting: ', bet)
-    startGame(bet)
+    bet <= credits
+      ? startGame(bet)
+      : setNotification({ message: 'You don\'t have enough credits!' })
+
     setBet(0)
   }
 
   return (
     <div>
       <p>Your bet: {bet}</p>
-      <button onClick={() => setBet(0)}>Reset</button>
+      <button style={{ marginRight: 5 }} onClick={() => setBet(0)}>Reset</button>
+
       <BetButton value={1} state={{ bet, setBet }}/>
       <BetButton value={10} state={{ bet, setBet }}/>
       <BetButton value={100} state={{ bet, setBet }}/>
       <BetButton value={500} state={{ bet, setBet }}/>
-      <button onClick={confirmBet}>BET</button>
+
+      <button style={{ marginLeft: 5 }} onClick={validateBet}>BET!</button>
     </div>
   )
 }

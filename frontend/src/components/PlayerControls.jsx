@@ -1,4 +1,4 @@
-import useCardStore from '../store'
+import useCardStore from '../cardStore'
 import PlaceBet from './PlaceBet'
 
 const PlayerControls = () => {
@@ -12,6 +12,7 @@ const PlayerControls = () => {
   const hit = useCardStore(state => state.actions.hit)
   const doubleDown = useCardStore(state => state.actions.doubleDown)
 
+  // event handlers
   const handleStay = event => {
     event.preventDefault()
     stay()
@@ -37,6 +38,7 @@ const PlayerControls = () => {
 
   return (
     <div>
+      {/* Player cannot place a bet when the game is not started and while there is a win/lose status */}
       { !gameIsOn && !winner && <PlaceBet /> }
       { gameIsOn && gameControls }
     </div>

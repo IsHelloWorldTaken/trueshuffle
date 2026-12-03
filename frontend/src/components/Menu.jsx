@@ -1,4 +1,5 @@
-import useCardStore from '../store'
+import useCardStore from '../cardStore'
+import Notification from './Notification'
 
 const Menu = () => {
   const credits = useCardStore(state => state.player.credits)
@@ -8,6 +9,7 @@ const Menu = () => {
     <div>
       <div>Credits: {credits}</div>
       {currentBet && <div>Current bet: {currentBet}</div>}
+      <Notification />
     </div>
   )
 }

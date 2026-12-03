@@ -38,7 +38,13 @@ app.post('/api/initialize', (request, response) => {
 })
 
 app.post('/api/start', (request, response) => {
-  player.bet = Number(request.body.bet)
+  const bet = Number(request.body.bet)
+
+  if (bet > player.credits) {
+    return response.status(400).json({ error: 'insufficient funds' })
+  }
+
+  player.bet = bet
   
   helper.setNewGame(game, player, dealer)
   helper.dealInitialCards(game, player, dealer)
