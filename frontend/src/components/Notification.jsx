@@ -6,7 +6,7 @@ const Notification = () => {
   if (!notification) return null
 
   return (
-    <div className='notification' style={{ color: notification.color || 'gray' }}>
+    <div className='notification' style={notification.style || { color: 'gray' }}>
       {notification.message}
     </div>
   )

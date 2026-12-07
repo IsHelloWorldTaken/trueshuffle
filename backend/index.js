@@ -1,5 +1,4 @@
 const express = require('express')
-const createDeck = require('./utils/shuffle')
 const helper = require('./utils/helper')
 
 const app = express()
@@ -40,8 +39,8 @@ app.post('/api/initialize', (request, response) => {
 app.post('/api/start', (request, response) => {
   const bet = Number(request.body.bet)
 
-  if (bet > player.credits) {
-    return response.status(400).json({ error: 'insufficient funds' })
+  if (bet <= 0 || bet > player.credits) {
+    return response.status(400).json({ error: 'invalid bet' })
   }
 
   player.bet = bet
@@ -75,14 +74,14 @@ app.post('/api/hit', (request, response) => {
   player.cards.push(game.drawCard())
   player.points = helper.countPoints(player.cards)
 
+  // if player busts
   if (player.points > 21) {
     helper.getWinner(game, player, dealer)
+
+    return response.json({ player, winner: game.winner })
   }
 
-  response.json({
-    player, 
-    winner: game.winner,
-  })
+  response.json({ player })
 })
 
 app.post('/api/doubledown', (request, response) => {
