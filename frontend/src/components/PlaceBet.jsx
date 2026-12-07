@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import BetButton from './BetButton'
 import useCardStore from '../cardStore'
+import { useStoreActions } from '../cardStore'
 
 const PlaceBet = () => {
   const [ bet, setBet ] = useState(0)
 
-  const startGame = useCardStore(state => state.actions.startGame)
   const credits = useCardStore(state => state.player.credits)
-  const setNotification = useCardStore(state => state.actions.setNotification)
+  const { startGame, setNotification } = useStoreActions()
 
   const validateBet = event => {
     event.preventDefault()

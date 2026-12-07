@@ -76,3 +76,4 @@ const useCardStore = create((set, get) => ({
 }))
 
 export default useCardStore
+export const useStoreActions = () => useCardStore(state => state.actions)

@@ -3,8 +3,7 @@ import useCardStore from '../cardStore'
 
 const DealerCards = () => {
 
-  const cards = useCardStore(state => state.dealer.cards)
-  const points = useCardStore(state => state.dealer.points)
+  const { cards, points } = useCardStore(state => state.dealer)
 
   return (
     <div className='table'>

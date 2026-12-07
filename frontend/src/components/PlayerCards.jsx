@@ -4,8 +4,7 @@ import useCardStore from '../cardStore'
 
 const PlayerCards = () => {
 
-  const cards = useCardStore(state => state.player.cards)
-  const points = useCardStore(state => state.player.points)
+  const { cards, points } = useCardStore(state => state.player)
 
   return (
     <div className='table'>
