@@ -29,7 +29,7 @@ const PlaceBet = () => {
       <BetButton value={100} state={{ bet, setBet }}/>
       <BetButton value={500} state={{ bet, setBet }}/>
 
-      <button style={{ marginLeft: 5 }} onClick={validateBet} disabled={!bet}>BET!</button>
+      <button style={{ marginLeft: 5 }} onClick={validateBet} disabled={!bet || bet > credits}>BET!</button>
     </div>
   )
 }

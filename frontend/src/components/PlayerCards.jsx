@@ -9,7 +9,7 @@ const PlayerCards = () => {
 
   return (
     <div className='table'>
-      {points && <p>You have: {points}</p>}
+      {points && <p>You have: { points }</p>}
 
       <div className='cardsStyle'>
         {cards.map((card, index) => <Card key={index} cardObj={card} />)}
